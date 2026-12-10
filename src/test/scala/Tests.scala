@@ -1,11 +1,9 @@
-import org.junit.*
-import Assert.*
-
-class Tests:
+/** Runs representative example entry points as a smoke test. */
+class Tests extends munit.FunSuite:
 
   // TODO convert entire project to proper test suite
 
-  @Test def runAllMainMethods: Unit =
+  test("runAllMainMethods"):
     imperative.main.main(Array.empty)
     imperative.mainFac.main(Array.empty)
     imperative.mainWithParser.main(Array.empty)
@@ -16,4 +14,3 @@ class Tests:
     objects.mainSimple.main(Array.empty)
     objects.mainRecursive.main(Array.empty)
 //    objects.mainWithMethods.main(Array.empty)
-    
