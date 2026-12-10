@@ -15,7 +15,7 @@ object mainWithParser:
     val p = StatementParser.parseAll(StatementParser.statement, s)
     println(p)
     println(store)
-    Execute(store)(p.get)
+    val _ = Execute(store)(p.get)
     println(store)
   
 end mainWithParser

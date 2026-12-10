@@ -8,16 +8,16 @@ abstract class Statement
 /**
   * A binary statement with two non-null children.
   */
-abstract class BinaryStatement(left: Statement, right: Statement) extends Statement
+abstract class BinaryStatement extends Statement
 
 /**
   * Syntax for applicative (side-effect-free) statements.
   */
 case class Constant(value: Int) extends Statement
-case class Plus(left: Statement, right: Statement) extends BinaryStatement(left, right)
-case class Minus(left: Statement, right: Statement) extends BinaryStatement(left, right)
-case class Times(left: Statement, right: Statement) extends BinaryStatement(left, right)
-case class Div(left: Statement, right: Statement) extends BinaryStatement(left, right)
+case class Plus(left: Statement, right: Statement) extends BinaryStatement
+case class Minus(left: Statement, right: Statement) extends BinaryStatement
+case class Times(left: Statement, right: Statement) extends BinaryStatement
+case class Div(left: Statement, right: Statement) extends BinaryStatement
 
 /**
   * Syntax for imperative statements, that is, those that are interesting because of their
@@ -25,8 +25,8 @@ case class Div(left: Statement, right: Statement) extends BinaryStatement(left, 
   */
 case class Variable(name: String) extends Statement
 case class Sequence(statements: Statement*) extends Statement
-case class While(guard: Statement, body: Statement) extends BinaryStatement(guard, body)
-case class Assignment(left: Statement, right: Statement) extends BinaryStatement(left, right)
+case class While(guard: Statement, body: Statement) extends BinaryStatement
+case class Assignment(left: Statement, right: Statement) extends BinaryStatement
 
 /**
   * Syntax for statements for creating and using records.

@@ -28,11 +28,11 @@ object Execute:
       val lvalue = apply(store)(left)
       lvalue.set(rvalue.get)
     case Sequence(statements*) =>
-      statements.foldLeft(Cell.NULL.asInstanceOf[Cell])((c, s) => apply(store)(s))
+      statements.foldLeft(Cell.NULL.asInstanceOf[Cell])((_, s) => apply(store)(s))
     case While(guard, body) =>
       var gvalue = apply(store)(guard)
       while gvalue.get != 0 do
-        apply(store)(body)
+        val _ = apply(store)(body)
         gvalue = apply(store)(guard)
       Cell.NULL
 

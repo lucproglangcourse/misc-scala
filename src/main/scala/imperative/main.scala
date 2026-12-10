@@ -27,7 +27,7 @@ object main:
 
   def main(args: Array[String]): Unit =
     println(store)
-    Execute(store)(s)
+    val _ = Execute(store)(s)
     println(store)
   
 end main

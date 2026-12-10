@@ -37,12 +37,12 @@ object Comparing:
     val descending = new Comparator[Temp]:
       def compare(o1: Temp, o2: Temp) = o2.tt - o1.tt
 
-    Sorting.quickSort(l1.toArray) //ascending
+    Sorting.quickSort(l1.toArray)(using Ordering.fromLessThan((left, right) => ascending.compare(left, right) < 0))
     println(l1)
-    Sorting.quickSort(l1.toArray)
+    Sorting.quickSort(l1.toArray)(using Ordering.fromLessThan((left, right) => descending.compare(left, right) < 0))
     println(l1)
 
-    var s = new TreeSet[Temp]
+    val s = new TreeSet[Temp]
     val t8 = new Temp
     t1.tt = 24
     s += t8
@@ -62,7 +62,7 @@ object Comparing:
     for c <- s do
       println(c)
 
-    var l2 = new ArrayBuffer[Temp]
+    val l2 = new ArrayBuffer[Temp]
 
     val t12 = new Temp
     t12.tt = 24
@@ -78,7 +78,7 @@ object Comparing:
     Sorting.quickSort(l2.toArray) //TODO: it has to be descending!!!
     System.out.nn.println(l2)
 
-    var s2 = new TreeSet[Temp]
+    val s2 = new TreeSet[Temp]
     s2 += new CTemp(24)
     s2 += new CTemp(19)
     s2 += new CTemp(27)
@@ -109,7 +109,7 @@ class Temp extends Ordered[Temp]:
   def compare(that: Temp) = this.t - that.t
 end Temp
 
-class CTemp(private var t: Int) extends Temp:
+class CTemp(private val t: Int) extends Temp:
   def compareTo(that: CTemp): Int =
     if this.eq(that) then return 0
     this.t - that.t

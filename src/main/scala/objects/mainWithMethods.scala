@@ -90,7 +90,7 @@ object mainWithMethods:
 
   def main(args: Array[String]): Unit =
     //    println(store)
-    Execute(store)(c)
+    val _ = Execute(store)(c)
     //    println(store)
     println(store._1("a"))
     println(store._1("b"))
