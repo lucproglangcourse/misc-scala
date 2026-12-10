@@ -15,7 +15,7 @@ object mainWithMethods:
     }
     // ...
   }
- */
+   */
 
   def MyInt(): Clazz = Clazz(
     Seq("value"),
@@ -31,40 +31,65 @@ object mainWithMethods:
       "plus" ->
         (Seq(), Plus(Selection(Variable("this"), "value"), Variable("0"))),
       "times" ->
-        (Seq("result"), Sequence(
-          Assignment(Variable("result"), Constant(0)),
-          While(Variable("0"), Sequence(
-            Assignment(Variable("0"), Minus(Variable("0"), Constant(1))),
-            Assignment(Variable("result"), Plus(Variable("result"), Selection(Variable("this"), "value")))
-          )),
-          Variable("result")
-        )),
+        (
+          Seq("result"),
+          Sequence(
+            Assignment(Variable("result"), Constant(0)),
+            While(
+              Variable("0"),
+              Sequence(
+                Assignment(Variable("0"), Minus(Variable("0"), Constant(1))),
+                Assignment(
+                  Variable("result"),
+                  Plus(Variable("result"), Selection(Variable("this"), "value"))
+                )
+              )
+            ),
+            Variable("result")
+          )
+        ),
       "fact" ->
-        (Seq("result", "recurse", "aux"), Sequence(
-          Assignment(Variable("recurse"), Selection(Variable("this"), "value")),
-          Assignment(Variable("result"), Constant(1)),
-          While(Variable("recurse"), Sequence(
-            Assignment(Variable("recurse"), Constant(0)),
-            Assignment(Variable("aux"), New(MyInt())),
-            Message(Variable("aux"), "set", Minus(Selection(Variable("this"), "value"), Constant(1))),
-            Assignment(Variable("result"), Message(Variable("this"), "times", Message(Variable("aux"), "fact")))
-          )),
-          Variable("result")
-        ))
+        (
+          Seq("result", "recurse", "aux"),
+          Sequence(
+            Assignment(Variable("recurse"), Selection(Variable("this"), "value")),
+            Assignment(Variable("result"), Constant(1)),
+            While(
+              Variable("recurse"),
+              Sequence(
+                Assignment(Variable("recurse"), Constant(0)),
+                Assignment(Variable("aux"), New(MyInt())),
+                Message(
+                  Variable("aux"),
+                  "set",
+                  Minus(Selection(Variable("this"), "value"), Constant(1))
+                ),
+                Assignment(
+                  Variable("result"),
+                  Message(Variable("this"), "times", Message(Variable("aux"), "fact"))
+                )
+              )
+            ),
+            Variable("result")
+          )
+        )
     )
   )
 
   /*
    * var a, b, d, e, f, g;
    */
-  val store: Execute.Store = (Map[String, Cell](
-    "a" -> Cell(0),
-    "b" -> Cell(0),
-    "d" -> Cell(0),
-    "e" -> Cell(0),
-    "f" -> Cell(0),
-    "g" -> Cell(0)
-  ), Map())
+  val store: Execute.Store = (
+    Map[String, Cell](
+      "a" -> Cell(0),
+      "b" -> Cell(0),
+      "d" -> Cell(0),
+      "e" -> Cell(0),
+      "f" -> Cell(0),
+      "g" -> Cell(0)
+    ),
+    Map()
+  )
 
   /*
    * var a, b, d, e, f, g;
@@ -98,5 +123,5 @@ object mainWithMethods:
     println(store._1("e"))
     println(store._1("f"))
     println(store._1("g"))
-  
+
 end mainWithMethods

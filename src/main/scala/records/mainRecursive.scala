@@ -55,5 +55,5 @@ object mainRecursive:
     println(store)
     val _ = Execute(store)(s)
     println(store)
-  
+
 end mainRecursive

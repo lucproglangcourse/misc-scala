@@ -2,11 +2,14 @@ package objects
 
 object mainRecursive:
 
-  val store: Execute.Store = (Map[String, Cell](
-    "n" -> Cell(0),
-    "h" -> Cell(0),
-    "s" -> Cell(0)
-  ), Map())
+  val store: Execute.Store = (
+    Map[String, Cell](
+      "n" -> Cell(0),
+      "h" -> Cell(0),
+      "s" -> Cell(0)
+    ),
+    Map()
+  )
 
   val listNode = new Clazz("value", "next")
 
@@ -55,5 +58,5 @@ object mainRecursive:
     println(store)
     val _ = Execute(store)(s)
     println(store)
-  
+
 end mainRecursive

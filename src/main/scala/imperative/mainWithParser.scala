@@ -17,5 +17,5 @@ object mainWithParser:
     println(store)
     val _ = Execute(store)(p.get)
     println(store)
-  
+
 end mainWithParser

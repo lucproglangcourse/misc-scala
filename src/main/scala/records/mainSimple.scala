@@ -32,5 +32,5 @@ object mainSimple:
     println(store)
     val _ = Execute(store)(s)
     println(store)
-  
+
 end mainSimple

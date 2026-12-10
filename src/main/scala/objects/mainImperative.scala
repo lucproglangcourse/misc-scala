@@ -2,11 +2,14 @@ package objects
 
 object mainImperative:
 
-  val store: Execute.Store = (Map[String, Cell](
-    "x" -> Cell(2),
-    "y" -> Cell(3),
-    "r" -> Cell(0)
-  ), Map())
+  val store: Execute.Store = (
+    Map[String, Cell](
+      "x" -> Cell(2),
+      "y" -> Cell(3),
+      "r" -> Cell(0)
+    ),
+    Map()
+  )
 
   val s =
     While(
@@ -21,5 +24,5 @@ object mainImperative:
     println(store)
     val _ = Execute(store)(s)
     println(store)
-  
+
 end mainImperative

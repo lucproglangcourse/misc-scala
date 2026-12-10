@@ -5,10 +5,13 @@ object mainSimple:
   val studentCourseRecord = new Clazz("firstExamScore", "secondExamScore", "totalScore")
   val studentSemRecord = new Clazz("course1", "course2")
 
-  val store: Execute.Store = (Map[String, Cell](
-    "q" -> Cell(0),
-    "r" -> Cell(0)
-  ), Map())
+  val store: Execute.Store = (
+    Map[String, Cell](
+      "q" -> Cell(0),
+      "r" -> Cell(0)
+    ),
+    Map()
+  )
 
   val s =
     Sequence(
@@ -32,5 +35,5 @@ object mainSimple:
     println(store)
     val _ = Execute(store)(s)
     println(store)
-  
+
 end mainSimple

@@ -2,7 +2,7 @@ package misc
 
 object OrgChart:
   def main(args: Array[String]): Unit = ()
-    // TODO flesh out
+  // TODO flesh out
 end OrgChart
 
 trait Node:

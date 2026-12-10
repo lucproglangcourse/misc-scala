@@ -33,8 +33,8 @@ end Platypus
 
 object Animals:
   def main(args: Array[String]): Unit =
-    //TODO: confirm that ArrayBuffer is the most appropriate
-    //data structure in this case
+    // TODO: confirm that ArrayBuffer is the most appropriate
+    // data structure in this case
     val zoo = new ArrayBuffer[Animal]()
 
     zoo += new Cat("Jerry")
@@ -63,5 +63,5 @@ object Animals:
     zoo.apply(0).printName
 
     println(".")
-  
+
 end Animals

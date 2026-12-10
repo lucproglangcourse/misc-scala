@@ -13,8 +13,7 @@ object EnumTest:
   def main(args: Array[String]): Unit =
     val _ = Cow.Color.WHITE.compareTo(Cow.Color.SPOTTED)
     println(Cow.Color.WHITE)
-    for c <- Cow.Color.values do
-      println(c.hashCode)
+    for c <- Cow.Color.values do println(c.hashCode)
 end EnumTest
 
 object Cow:

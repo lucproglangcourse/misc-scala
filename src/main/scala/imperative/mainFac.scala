@@ -24,5 +24,5 @@ object mainFac:
     println(store)
     val _ = Execute(store)(s)
     println(store)
-  
+
 end mainFac

@@ -21,5 +21,5 @@ object mainImperative:
     println(store)
     val _ = Execute(store)(s)
     println(store)
-  
+
 end mainImperative

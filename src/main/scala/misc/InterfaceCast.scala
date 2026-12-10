@@ -2,10 +2,10 @@ package misc
 
 object InterfaceCast:
 
-  trait I: 
+  trait I:
     def f(): Int
 
-  trait J: 
+  trait J:
     def g(): Int
 
   class K extends I with J:
@@ -15,6 +15,6 @@ object InterfaceCast:
 
   def main(args: Array[String]): Unit =
     val x = new K
-    println((x.asInstanceOf[J]).g())
+    println(x.asInstanceOf[J].g())
 
 end InterfaceCast

@@ -37,9 +37,13 @@ object Comparing:
     val descending = new Comparator[Temp]:
       def compare(o1: Temp, o2: Temp) = o2.tt - o1.tt
 
-    Sorting.quickSort(l1.toArray)(using Ordering.fromLessThan((left, right) => ascending.compare(left, right) < 0))
+    Sorting.quickSort(l1.toArray)(using
+      Ordering.fromLessThan((left, right) => ascending.compare(left, right) < 0)
+    )
     println(l1)
-    Sorting.quickSort(l1.toArray)(using Ordering.fromLessThan((left, right) => descending.compare(left, right) < 0))
+    Sorting.quickSort(l1.toArray)(using
+      Ordering.fromLessThan((left, right) => descending.compare(left, right) < 0)
+    )
     println(l1)
 
     val s = new TreeSet[Temp]
@@ -59,8 +63,7 @@ object Comparing:
     t11.tt = 19
     s += t11
 
-    for c <- s do
-      println(c)
+    for c <- s do println(c)
 
     val l2 = new ArrayBuffer[Temp]
 
@@ -75,7 +78,7 @@ object Comparing:
     println(l2)
     Sorting.quickSort(l2.toArray) // use CTemp.compareTo
     System.out.nn.println(l2)
-    Sorting.quickSort(l2.toArray) //TODO: it has to be descending!!!
+    Sorting.quickSort(l2.toArray) // TODO: it has to be descending!!!
     System.out.nn.println(l2)
 
     val s2 = new TreeSet[Temp]
@@ -83,8 +86,7 @@ object Comparing:
     s2 += new CTemp(19)
     s2 += new CTemp(27)
     s2 += new CTemp(19)
-    for c <- s2 do
-      println(c)
+    for c <- s2 do println(c)
     println(l1)
   end main
 
@@ -102,7 +104,8 @@ class Temp extends Ordered[Temp]:
   override def toString = super.toString() + "[t=" + t + "]"
 
   override def equals(that: Any) =
-    that.isInstanceOf[AnyRef] && this.eq(that.asInstanceOf[AnyRef]) || that.isInstanceOf[Temp] && this.t == (that.asInstanceOf[Temp]).t
+    that.isInstanceOf[AnyRef] && this.eq(that.asInstanceOf[AnyRef]) || that
+      .isInstanceOf[Temp] && this.t == that.asInstanceOf[Temp].t
 
   override def hashCode = t
 
